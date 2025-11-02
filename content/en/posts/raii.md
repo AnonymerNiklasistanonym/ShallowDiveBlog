@@ -15,20 +15,47 @@ math: true
 
 TODO: Sources
 
+- https://en.cppreference.com/w/cpp/language/raii.html
+- https://www.stroustrup.com/bs_faq2.html#finally
+- https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#e6-use-raii-to-prevent-leaks
+
+## Intro
+
+If you want to get some cash from your bank account you can go to an ATM, put your card in, select the amount and then take the cash? Quite often the ATM is requiring you to first take your card out because historically people just wanted money and then leave and forget their card.
+
+This is something that happens quite often to humans, like for example when programmers need a resource like memory, a file, a socket, ...
+
+```python
+def read_file():
+    f = open("data.txt", "r")  # File opened but never closed!
+    content = f.read()
+    return content
+```
+
+```c
+int *numbers = malloc(5 * sizeof(int)); // Allocate memory for 5 integers
+for (int i = 0; i < 5; i++) {
+    numbers[i] = i * 10;
+}
+// free(numbers);  <-- Memory never given back
+```
+
+```java
+public void greetUser() {
+    Scanner scanner = new Scanner(System.in);
+    String name = scanner.nextLine();
+    System.out.println("Hello, " + name);
+    // scanner.close();  <-- Oops, never closed!
+}
+```
+
+<!-- Gliederung -->
+
 ## Concept
 
-The concept behind Resource Acquisition Is Initialization (RAII) is to tie the liftetime of resources to objects.
+The obvious idea to fix this is to tie the lifetime of resources to whatever thing requested it so that when you are done reading a file it automatically is closed.
 
-Meaning the anti pattern of this programming idiom would be to manage the resources independent from their lifetime.
-
-One example would be that if you enroll at a university you get a student card to access rooms and once they graduate they keep the card until someone is collecting it. If that someone forgets to collect it the student can maybe still can access rooms and other stuff.
-
-When following the design pattern RAII the card is given to the student the moment they enroll and they can't graduate successfully without giving the card back/destroying the card.
-This is where the analogy kinda falls off since if they ever switch the university and thus are not a student any more or if they die the card also must be given back/deleted.
-
-{{< note >}}
-Needs a better example
-{{< /note >}}
+This is what the programming idiom or design pattern Resource Acquisition Is Initialization (RAII) is all about, tieing the lifetime of resources to an object instead of the anti pattern which would be manual memory/resource management  independent from their lifetime.
 
 ## History
 
@@ -36,7 +63,7 @@ Where did RAII come from?
 
 There was a major transition from big mainframes to smaller multi user systems in the early 70s which made the low level, portable, general purpose programming language C very popular since other popular languages like Fortran or Cobol were domain specific in financial or scientific computing.
 
-A PhD student at Cambridge University named Bjarne Stroustrup was researching distributed computing systems around that time and to program/simulate his ideas he had the options to use C for the performance or use simula, which was slow but introduced objects, inheritance perfect for writing complicated simulations while C had only functions.
+A PhD student at Cambridge University named Bjarne Stroustrup was researching distributed computing systems around that time and to program/simulate his ideas he had the options to use C for the performance or use Simula, which was slow but introduced objects and inheritance perfect for writing complicated simulations while C had only functions.
 
 So he began working on a programming language that had both, calling it initially "*C with Classes*".
 
@@ -44,7 +71,7 @@ One of the biggest issues in C was and still is to this day the manual memory ma
 
 You can forget to give back memory, you can free memory multiple times, have dangling pointers pointing to freed memory, ...
 
-To combat a lot of those issues he had the idea to introduce the RAII by adding a `destructor` which is automatically called when an object runs out of scope that in contrast to the constructor should free or give back all allocated resources.
+To combat a lot of those issues he had the idea to introduce a `destructor` which is automatically called when an object runs out of scope that in contrast to the constructor should free or give back all allocated resources.
 
 This means once correctly implemented it's impossible to forget to give back a resource or to accidentally give something back multiple times.
 
