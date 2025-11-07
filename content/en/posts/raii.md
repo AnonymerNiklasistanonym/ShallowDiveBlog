@@ -90,7 +90,46 @@ Changes over time
 
 C++ code RAII vs Antipattern
 
-## Java Comparison
+## Java Comparison / Garbage Collection Pattern
+
+<-> Comparison to Java which uses the garbage collection pattern
+
+```java
+// Scope trigger
+public class Main {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder();
+        // sb is used here
+    } // sb might not be freed immediately but the GC will do it soon after
+      // Non Deterministic
+}
+```
+
+```java
+// Manual trigger
+StringBuilder sb = new StringBuilder();
+// use sb
+sb = null; // remove reference
+// sb might not be freed immediately but the GC will do it soon after
+```
+
+```java
+// RAII equivalent <-> try with resources
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class Main {
+    public static void main(String[] args) {
+        try (FileWriter writer = new FileWriter("data.txt")) {
+            writer.write("Hello Java!");
+        } catch (IOException e) {
+            e.printStackTrace();
+        } // writer.close() called automatically here
+    }
+}
+```
+
+
 
 How does Java do it, try with resources
 
@@ -100,10 +139,78 @@ How does Java do it, try with resources
 
 ## Potential Pitfalls
 
-<-> Comparison to Rust which introduces ownership
+<-> Comparison to Rust which introduces ownership, borrowing
+
+- In Rust, **every value has a single owner**. **NOT ONLY CLASSES**
+- When the owner goes out of **scope**, Rust automatically calls `drop()` on the value and deallocates its resources.
+- Think of it as RAII **but enforced by the compiler with ownership rules**.
+
+```rust
+struct MyStruct {
+    data: [i32; 5], // fixed-size array of 5 integers
+}
+
+impl MyStruct {
+    fn new() -> Self {
+        Self {
+            data: [0; 5], // initialize all elements to 0
+        }
+    }
+}
+
+fn main() {
+    let s = MyStruct::new();
+    println!("{:?}", s.data);
+} // Automatically deallocated when the struct goes out of scope.
+```
+
+
+
+```rust
+fn main() {
+    let s = String::from("Hello"); // s owns the String
+    {
+        let t = &s; // borrowing: t does not own it
+        println!("{}", t); // can use s through t
+    } // t goes out of scope here, nothing happens (t didn't own the data)
+      // Borrowing Does Not Deallocate!
+    
+    println!("{}", s); // ✅ s is still valid
+} // s goes out of scope here -> String is deallocated
+```
+
+
+
+```cpp
+#include <iostream>
+#include <string>
+
+std::string& getString() {
+    std::string s = "Hello RAII";
+    return s; // ❌ Dangling reference! No compile error
+} // RAII will destroy s when getString() ends
+
+int main() {
+    std::string& str = getString();
+    std::cout << str << std::endl; // Undefined behavior!
+}
+```
+
+```rust
+fn get_string() -> &String {
+    let s = String::from("Hello Rust");
+    &s // ❌ Compile-time error: `s` does not live long enough
+}
+
+fn main() {
+    let str_ref = get_string();
+    println!("{}", str_ref);
+}
+```
 
 ## Discussion
 
+- Any other examples of RAII concept IRL (like the ATM?)
 - How is RAII fundamentally different from using a garbage collector for resource management?
   - RAII is tied to **scope** and works for *any* resource (file handles, locks, GPU buffers), not just memory.
   - Garbage collectors only reclaim memory and typically require additional mechanisms (like finalizers or `using` blocks) to handle other resources safely.
