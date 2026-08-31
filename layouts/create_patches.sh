@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
-version="v1.20.0"
+version="v2.1.1"
 repo="hugo-sid/hugo-blog-awesome"
 file_dir="layouts"
 files=(
-  "_default/rss.xml"
-  "_default/single.html"
-  "partials/helpers/katex.html"
-  "partials/meta/post.html"
+  "single.html"
+  "_partials/helpers/katex.html"
+  "_partials/meta/post.html"
+  "_partials/meta/post.html"
 )
 
 for file in "${files[@]}"; do

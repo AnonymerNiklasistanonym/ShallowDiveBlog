@@ -1,17 +1,18 @@
---- single.html.original	2024-09-26 05:47:11.000000000 +0200
-+++ single.html	2025-09-14 08:55:36.286134413 +0200
+--- single.html.original	2026-06-07 07:59:52.000000000 +0200
++++ single.html	2025-10-06 10:39:40.669390927 +0200
 @@ -4,12 +4,64 @@
          <article>
              <header class="header">
                  <h1 class="header-title">{{ .Title }}</h1>
+-                {{ $configDateFormat := .Site.Params.dateFormat | default "2 Jan 2006" }}
 +                <!-- PATCH: Do not render metadata if page has the YAML information 'hide_meta: true' -->
 +                {{ if not .Params.hide_meta }}
-                 {{ $configDateFormat := .Site.Params.dateFormat | default ":date_medium" }}
++                {{ $configDateFormat := .Site.Params.dateFormat | default ":date_medium" }}
                  {{ with .Date }}
                  {{ $ISO_time := dateFormat "2006-01-02T15:04:05-07:00" . }}
 +                {{ end }}
                  <div class="post-meta">
--                    <time datetime="{{ $ISO_time }}" itemprop="datePublished"> {{ . | time.Format $configDateFormat }} </time>
+-                    <time datetime="{{ $ISO_time }}" itemprop="datePublished"> {{ .Format $configDateFormat }} </time>
 +                    <!-- PATCH: Add local or if not found global author name if page has the YAML information 'author: $NAME' -->
 +                    {{ $author := or .Params.author .Site.Params.author.name }}
 +                    {{ if $author }}

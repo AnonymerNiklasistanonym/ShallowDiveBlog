@@ -68,6 +68,15 @@ This repository contains Markdown articles that are automatically rendered into 
    mv tags/ public/tags/
    ```
 
+#### Update
+
+Update all modules and remove all unused ones after that:
+
+```sh
+hugo mod get -u ./...
+hugo mod tidy
+```
+
 ### Original Setup
 
 ```sh
@@ -93,8 +102,8 @@ With the following addition multiple languages are supported:
 ```yaml
 ############################## English language ################################
 [Languages.en-us]
-  languageName = "English"
-  languageCode = "en-us"
+  label = "English"
+  locale = "en-us"
   contentDir = "content/en"
   weight = 1
 
@@ -117,8 +126,8 @@ With the following addition multiple languages are supported:
 
 ############################## German language ################################
 [Languages.de-de]
-  languageName = "English"
-  languageCode = "de-de"
+  label = "English"
+  locale = "de-de"
   contentDir = "content/de"
   weight = 1
 

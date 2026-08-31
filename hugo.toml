@@ -18,11 +18,11 @@ enableEmoji = true
   showCategories = true
 
 # Theme
-theme = "github.com/hugo-sid/hugo-blog-awesome"
+theme = "github.com/hugo-sid/hugo-blog-awesome/v2"
 
 [module]
   [[module.imports]]
-    path = "github.com/hugo-sid/hugo-blog-awesome"
+    path = "github.com/hugo-sid/hugo-blog-awesome/v2"
 
 [markup]
   [markup.highlight]
@@ -45,8 +45,8 @@ theme = "github.com/hugo-sid/hugo-blog-awesome"
 
 ############################## English language ################################
 [Languages.en-us]
-  languageName = "English"
-  languageCode = "en-us"
+  label = "English"
+  locale = "en-us"
   contentDir = "content/en"
   weight = 1
 
@@ -82,8 +82,8 @@ theme = "github.com/hugo-sid/hugo-blog-awesome"
 
 ############################## German language ################################
 [Languages.de-de]
-  languageName = "English"
-  languageCode = "de-de"
+  label = "Deutsch"
+  locale = "de-de"
   contentDir = "content/de"
   weight = 1
 

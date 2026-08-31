@@ -1,0 +1,15 @@
+--- post.html.original	2026-06-07 07:59:52.000000000 +0200
++++ post.html	2026-08-31 15:05:35.213260389 +0200
+@@ -42,10 +42,10 @@
+         "headline": {{ .Title }},
+         "author": {
+         "@type": "Person",
+-        "name": "{{ with .Site.Params.author }}{{ .name }}{{ end }}"
++        "name": "{{ or .Params.author .Site.Params.author.name .Site.Params.github }}"
+         },
+         "datePublished": {{ dateFormat "2006-01-02" .Date }},
+-        "description": {{ .Description }},
++        "description": {{ or .Description .Summary }},
+         "wordCount": {{ .WordCount }},
+         "mainEntityOfPage": {{ .Permalink }},
+         "dateModified": {{ dateFormat "2006-01-02" .Lastmod }},
