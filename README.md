@@ -31,7 +31,7 @@ This repository contains Markdown articles that are automatically rendered into 
 1. Install [`hugo`](https://gohugo.io/) to convert Markdown into HTML
 
    ```sh
-   sudo pacman -S hugo
+   sudo pacman -S hugo dart-sass
    ```
 
    ```pwsh
